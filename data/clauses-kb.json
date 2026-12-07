@@ -1,0 +1,240 @@
+{
+  "kb_version": "2026-12-07",
+  "disclaimer": "Informational compliance note grounded in public competition metadata (not formal legal representation); verify final binding rules on each organizer's official portal.",
+  "ip_regimes": {
+    "creator_retains": {
+      "label": "Creator Retains Full IP",
+      "summary": "Entrant retains 100% copyright, patent, and moral rights in the submitted work.",
+      "organizer_license": "Non-exclusive, royalty-free promotional showcase license (screenshots, project description, and demo video) for announcing finalists and winners.",
+      "compatible_licenses": ["MIT", "Apache-2.0", "MPL-2.0", "BSD-3-Clause", "GPL-3.0-only", "All-Rights-Reserved"],
+      "watchouts": [
+        "Verify third-party fonts, icons, or datasets do not violate organizer showcase redistribution.",
+        "Keep proprietary credentials or private datasets out of public demo repositories."
+      ]
+    },
+    "open_source_required": {
+      "label": "OSI Open-Source Release Required",
+      "summary": "Creator retains copyright title, conditioned on releasing full source code under an OSI-approved open-source license.",
+      "organizer_license": "Public open-source license applies equally to organizer, judges, and global community.",
+      "compatible_licenses": ["MIT", "Apache-2.0", "MPL-2.0", "BSD-3-Clause", "GPL-3.0-only"],
+      "watchouts": [
+        "All-Rights-Reserved or source-available non-commercial licenses (e.g., BUSL/SSPL) fail OSI eligibility.",
+        "Include a root LICENSE file and SPDX headers before submission deadline."
+      ]
+    },
+    "non_exclusive_license": {
+      "label": "Non-Exclusive Publication License",
+      "summary": "Author retains underlying copyright and translation/adaptation rights while granting organizer non-exclusive anthology/journal publication rights.",
+      "organizer_license": "Non-exclusive print and digital anthology right; check first-serial embargo window (typically 90-180 days post-announcement).",
+      "compatible_licenses": ["All-Rights-Reserved", "CC-BY-4.0"],
+      "watchouts": [
+        "Confirm work is previously unpublished (including personal blogs or public Substack/note posts).",
+        "Track first-serial exclusivity window before reprinting elsewhere."
+      ]
+    }
+  },
+  "ai_disclosure_templates": {
+    "allowed": {
+      "risk_level": "LOW",
+      "guardrail": "AI tools and agent pipelines are explicitly welcomed; still document model/router provenance for reproducibility.",
+      "en_template": "AI Provenance Note: Development and evaluation utilized {tools_used}. All architecture design, verification tests, and final deliverables were reviewed and verified by the author.",
+      "ja_template": "本作の設計・実装および検証において、{tools_used} を活用しました。最終的な構成・検証コードおよび提出物すべての判断と責任は応募者本人に帰属します。"
+    },
+    "allowed_with_disclosure": {
+      "risk_level": "MEDIUM",
+      "guardrail": "Mandatory explicit disclosure statement required at submission; omitting disclosure risks administrative disqualification.",
+      "en_template": "AI Assistance Disclosure: In preparing this submission, the author used {tools_used} for structural ideation, verification, and copyediting. All substantive claims, code/prose, and final editorial decisions are human-verified and the sole responsibility of the author.",
+      "ja_template": "本作の制作において、アイディア整理・検証・表現の推敲に {tools_used} を使用しました。本文および成果物の最終判断はすべて筆者が行い、その内容について筆者が全責任を負っています。"
+    },
+    "human_voice_required": {
+      "risk_level": "MEDIUM_HIGH",
+      "guardrail": "AI coding assistants and browser BYOK LLM routers are allowed, but the <2-minute demo video narration MUST be recorded in the creator's own natural voice (zero TTS / AI voiceover).",
+      "en_template": "AI & Demo Attestation: AI-assisted engineering tools ({tools_used}) and pluggable browser LLM routers were used in building this open-source project. In strict compliance with challenge rules, the <2-minute walkthrough video is narrated 100% in the creator's own natural human voice without synthetic TTS.",
+      "ja_template": "開発補助およびブラウザ内BYOK推論機能として {tools_used} を使用しています。公募規定に従い、2分未満のデモ動画ナレーションは合成音声を一切用いず、制作者本人の肉声で収録しています。"
+    },
+    "prohibited": {
+      "risk_level": "BLOCKER",
+      "guardrail": "STOP — Strict Zero-AI rule. Any use of generative AI for brainstorming, outlining, drafting, or editing disqualifies the entry.",
+      "en_template": "DO NOT SUBMIT AI-ASSISTED WORK. This opportunity requires a signed zero-AI attestation confirming no generative AI was used at any stage.",
+      "ja_template": "【提出不可警告】本公募は生成AIの利用（着想・構成・執筆・校正の全工程）を全面禁止しており、不使用宣誓が必須です。"
+    }
+  },
+  "clauses": [
+    {
+      "grant_id": "OG-001",
+      "title": "Open Agentic Web Challenge",
+      "organizer": "Cognizant AI Lab & Devpost",
+      "ip_ownership": "creator_retains",
+      "recommended_license": "MIT",
+      "ai_policy": "human_voice_required",
+      "dual_submission_allowed": false,
+      "unpublished_required": false,
+      "exclusivity_note": "Project submission must be newly built or substantially upgraded for this challenge and not simultaneously entered in a competing Devpost hackathon.",
+      "special_clauses": [
+        "Static front-end open agentic website conforming to Worldwide Agentic Web MVP Profile 0.3.",
+        "Public HTTPS + CORS (`Access-Control-Allow-Origin: *`) on `agent-manifest.json` and `*.network.json`.",
+        "Under-2-minute YouTube demo video MUST use creator's own voice (no AI voiceover)."
+      ]
+    },
+    {
+      "grant_id": "OG-002",
+      "title": "NLnet NGI0 Commons Microgrant",
+      "organizer": "NLnet Foundation",
+      "ip_ownership": "open_source_required",
+      "recommended_license": "MIT or Apache-2.0",
+      "ai_policy": "allowed_with_disclosure",
+      "dual_submission_allowed": true,
+      "unpublished_required": false,
+      "exclusivity_note": "Co-funding and follow-on open-source grants are permitted provided milestone deliverables are distinct and double-billing is avoided.",
+      "special_clauses": [
+        "All funded deliverables must be published under an OSI-approved free/open-source license (MIT, Apache-2.0, GPL, MPL-2.0).",
+        "Milestone payments require public repository tags and reproducible build instructions."
+      ]
+    },
+    {
+      "grant_id": "OG-003",
+      "title": "Mozilla Builder Open Web Fellowship",
+      "organizer": "Mozilla Builders Initiative",
+      "ip_ownership": "open_source_required",
+      "recommended_license": "MPL-2.0 or MIT",
+      "ai_policy": "allowed_with_disclosure",
+      "dual_submission_allowed": true,
+      "unpublished_required": false,
+      "exclusivity_note": "Permits concurrent open-source microgrants if scope boundaries and third-party model APIs are disclosed.",
+      "special_clauses": [
+        "Requires documented user-privacy threat model and local-first/browser-controlled architecture.",
+        "Must disclose external LLM router endpoints and ensure user keys remain user-controlled."
+      ]
+    },
+    {
+      "grant_id": "OG-004",
+      "title": "Pacific Rim Literary Translation Microgrant",
+      "organizer": "TransPacific Letters Guild",
+      "ip_ownership": "creator_retains",
+      "recommended_license": "All-Rights-Reserved (Translator Copyright)",
+      "ai_policy": "allowed_with_disclosure",
+      "dual_submission_allowed": true,
+      "unpublished_required": true,
+      "exclusivity_note": "Simultaneous submission to literary journals/grants allowed with prompt withdrawal notice upon acceptance elsewhere.",
+      "special_clauses": [
+        "Requires proof of underlying source-work translation rights or public-domain status.",
+        "Final literary prose must be human-translated; lexicon/research tools require an 800-word methodology note."
+      ]
+    },
+    {
+      "grant_id": "OG-005",
+      "title": "Independent Essay & Longform Tech Prize",
+      "organizer": "Civic Archive Press",
+      "ip_ownership": "non_exclusive_license",
+      "recommended_license": "Author Copyright + Non-Exclusive Anthology License",
+      "ai_policy": "allowed_with_disclosure",
+      "dual_submission_allowed": false,
+      "unpublished_required": true,
+      "exclusivity_note": "Strict single-submission exclusivity during judging; essay must be previously unpublished in print or web.",
+      "special_clauses": [
+        "Mandatory 2-sentence AI tool disclosure covering structural critique or copyediting.",
+        "Grants Civic Archive Press non-exclusive print anthology rights while author retains book/reprint rights."
+      ]
+    },
+    {
+      "grant_id": "OG-006",
+      "title": "Open Scientific Reproducibility Bounty",
+      "organizer": "ReproLab Consortium",
+      "ip_ownership": "open_source_required",
+      "recommended_license": "Apache-2.0 or MIT",
+      "ai_policy": "allowed",
+      "dual_submission_allowed": true,
+      "unpublished_required": false,
+      "exclusivity_note": "Permits concurrent academic workshops and open-science fellowships.",
+      "special_clauses": [
+        "Verification harness must execute deterministically offline without proprietary SaaS dependencies.",
+        "Codebase must ship under MIT or Apache-2.0."
+      ]
+    },
+    {
+      "grant_id": "OG-007",
+      "title": "Nordic Analog Literature Prize",
+      "organizer": "Fjord Paper Society",
+      "ip_ownership": "creator_retains",
+      "recommended_license": "All-Rights-Reserved",
+      "ai_policy": "prohibited",
+      "dual_submission_allowed": false,
+      "unpublished_required": true,
+      "exclusivity_note": "Strict exclusive unpublished manuscript submission plus $25 reading fee.",
+      "special_clauses": [
+        "Signed zero-AI attestation mandatory; any AI brainstorming, outlining, or grammar rewriting voids eligibility."
+      ]
+    },
+    {
+      "grant_id": "OG-008",
+      "title": "EU Municipal Civic Data Challenge",
+      "organizer": "EuroCivic Innovation Board",
+      "ip_ownership": "open_source_required",
+      "recommended_license": "EUPL-1.2 or MIT",
+      "ai_policy": "allowed_with_disclosure",
+      "dual_submission_allowed": true,
+      "unpublished_required": false,
+      "exclusivity_note": "Concurrent civic-tech funding permitted with transparent budget demarcation.",
+      "special_clauses": [
+        "Restricted to EU/EEA/Switzerland residents or teams with a registered EU fiscal sponsor.",
+        "Requires EU AI Act transparency sheet."
+      ]
+    },
+    {
+      "grant_id": "OG-009",
+      "title": "Global Campus AI Safety Fellowship",
+      "organizer": "University Alignment Network",
+      "ip_ownership": "open_source_required",
+      "recommended_license": "MIT",
+      "ai_policy": "allowed",
+      "dual_submission_allowed": true,
+      "unpublished_required": false,
+      "exclusivity_note": "Permits concurrent thesis/fellowship applications; commercial closed-source spinouts restricted during fellowship term.",
+      "special_clauses": [
+        "Restricted exclusively to enrolled university students with faculty recommendation."
+      ]
+    },
+    {
+      "grant_id": "OG-010",
+      "title": "Asia-Pacific Indie Interactive Fiction Grant",
+      "organizer": "Kuroshio Narrative Lab",
+      "ip_ownership": "creator_retains",
+      "recommended_license": "Creator Choice (MIT engine + CC-BY/ARR prose)",
+      "ai_policy": "allowed_with_disclosure",
+      "dual_submission_allowed": true,
+      "unpublished_required": false,
+      "exclusivity_note": "Indie festival and microgrant co-submissions welcomed.",
+      "special_clauses": [
+        "Requires playable static HTML5 build without login walls and README provenance log."
+      ]
+    },
+    {
+      "grant_id": "OG-011",
+      "title": "Public Interest Protocol Audit Fund",
+      "organizer": "Open Web Assurance Collective",
+      "ip_ownership": "open_source_required",
+      "recommended_license": "MIT",
+      "ai_policy": "allowed",
+      "dual_submission_allowed": true,
+      "unpublished_required": false,
+      "exclusivity_note": "Compatible with NLnet and Mozilla open-web ecosystem grants when audit test suites are open-sourced.",
+      "special_clauses": [
+        "Must ship zero-dependency conformance verifier runnable in Node.js or browser."
+      ]
+    },
+    {
+      "grant_id": "OG-012",
+      "title": "Lexicon & Language Pedagogy Open Tool Prize",
+      "organizer": "Polyglot Commons Trust",
+      "ip_ownership": "creator_retains",
+      "recommended_license": "MIT",
+      "ai_policy": "allowed_with_disclosure",
+      "dual_submission_allowed": true,
+      "unpublished_required": false,
+      "exclusivity_note": "Concurrent educational tool grants permitted.",
+      "special_clauses": [
+        "Requires static zero-signup web access, offline fallback mode, and 50+ evaluated lexicon items."
+      ]
+    }
+  ]
+}

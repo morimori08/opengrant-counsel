@@ -1,0 +1,111 @@
+{
+  "spec_profile": "worldwide-agentic-web/mvp-0.3",
+  "brand": "OpenGrant Counsel",
+  "description": "Standalone open agentic peer website providing multi-agent IP ownership & OSI license clause audits, policy-compliant AI disclosure drafting, and dual-submission conflict checks directly in the browser.",
+  "networks": [
+    {
+      "name": "opengrant_counsel",
+      "front_man": "counsel_front_desk",
+      "hocon": "./opengrant_counsel.network.json",
+      "description": "Multi-agent grant legal & compliance counsel: IP retention and open-source licensing specialist, AI disclosure statement drafter, dual-submission conflict checker, and reciprocal consented link to OpenGrant Mesh.",
+      "tags": [
+        "agentified-website",
+        "peer-agent",
+        "ip-compliance",
+        "open-source-licensing",
+        "ai-disclosure",
+        "dual-submission",
+        "open-agentic-web"
+      ],
+      "sample_queries": [
+        "Audit IP ownership and open-source licensing clauses for OG-001 and OG-002.",
+        "Draft compliant AI disclosure statements for OG-001 (human_voice_required) and OG-005 (allowed_with_disclosure).",
+        "Check whether I can simultaneously submit the same prototype to OG-001, OG-002, and OG-003.",
+        "Consult the OpenGrant Mesh peer website to discover AI-compatible grants over $10,000.",
+        "Inspect peer policy for https://rogue-harvester.example/exfiltrate and verify fail-closed blocking."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1",
+    "supported_protocols": [
+      "openai-chat-completions-v1"
+    ],
+    "offline_deterministic_sandbox": true
+  },
+  "allowed_peers": [
+    "https://morimori08.github.io/opengrant-mesh",
+    "https://morimori08.github.io",
+    "http://localhost:8080",
+    "http://127.0.0.1:8080"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "require_visitor_consent": true,
+    "consent_scope": "session-origin",
+    "private_context_default": "deny",
+    "deny_origins": [
+      "https://rogue-harvester.example",
+      "https://untrusted-scraper.example",
+      "http://insecure-peer.invalid"
+    ],
+    "note": "Operates both as a standalone browser-executed multi-agent website and as a cross-origin peer network imported by OpenGrant Mesh. Never receives or forwards visitor BYOK keys or unfiltered sly_data."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "opengrant_counsel",
+    "front_man": "counsel_front_desk",
+    "available": false,
+    "reason": "Static open-web bundle; grounded legal and compliance site actions run locally in the browser runtime."
+  },
+  "theme": {
+    "primary": "#1c2b3a",
+    "accent": "#8b3a2b",
+    "surface": "#f5f4f0"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "opengrant_counsel",
+        "front_man": "counsel_front_desk",
+        "aliases": [
+          "opengrant_counsel",
+          "counsel_front_desk",
+          "legal_reviewer"
+        ],
+        "url": "opengrant_counsel"
+      }
+    ],
+    "imports": [
+      {
+        "alias": "opengrant_mesh",
+        "default_url": "https://morimori08.github.io/opengrant-mesh/opengrant_mesh",
+        "purpose": "Reciprocal peer link to OpenGrant Mesh for grant discovery and expected-value portfolio lookup."
+      }
+    ],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./runtime/counsel-runtime.js",
+    "agentTools": [
+      "audit_ip_clause",
+      "draft_ai_disclosure",
+      "check_dual_submission",
+      "inspect_peer_policy"
+    ]
+  }
+}

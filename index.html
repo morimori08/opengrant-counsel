@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OpenGrant Counsel — Open Agentic Peer Website (MVP Profile 0.3)</title>
+  <meta name="description" content="Standalone open agentic peer website running multi-agent IP & OSI licensing audits, AI disclosure statement drafting, and dual-submission conflict checks directly in the browser." />
+  <link rel="agent-manifest" href="./agent-manifest.json" type="application/json" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="brand-block">
+        <span class="kicker">WORLDWIDE AGENTIC WEB · MVP PROFILE 0.3 · INTERCONNECTED PEER SITE</span>
+        <h1 class="brand-title">OpenGrant Counsel</h1>
+        <p class="brand-subtitle">Multi-agent IP ownership &amp; OSI license clause audits, AI disclosure drafting, and dual-submission checks in your browser.</p>
+      </div>
+      <div class="masthead-controls">
+        <div class="status-pill" id="modeBadge" aria-live="polite">Mode: Deterministic Sandbox</div>
+        <button type="button" class="btn btn-primary" id="openByokBtn">Inference &amp; BYOK</button>
+        <a class="btn btn-ghost" href="https://morimori08.github.io/opengrant-mesh/" target="_blank" rel="noopener">Peer Site: OpenGrant Mesh ↗</a>
+        <a class="btn btn-ghost" href="./agent-manifest.json" target="_blank" rel="noopener">agent-manifest.json</a>
+      </div>
+    </div>
+  </header>
+
+  <section class="profile-strip" aria-label="Counsel parameters">
+    <div class="profile-strip-inner">
+      <span class="strip-label">Counsel Context</span>
+      <label class="inline-field">
+        <span>Preferred License</span>
+        <select id="prefLicense">
+          <option value="MIT" selected>MIT (OSI Permissive)</option>
+          <option value="Apache-2.0">Apache-2.0</option>
+          <option value="MPL-2.0">MPL-2.0</option>
+          <option value="GPL-3.0-only">GPL-3.0-only</option>
+          <option value="All-Rights-Reserved">All-Rights-Reserved (Proprietary / Print)</option>
+        </select>
+      </label>
+      <label class="inline-field inline-field-wide">
+        <span>AI Tooling Summary</span>
+        <input type="text" id="prefToolsUsed" value="Claude / LLM coding & structural review; human-authored final work and human-voiced demo" autocomplete="off" />
+      </label>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <!-- Left Column: Multi-Agent Counsel Workbench -->
+    <section class="panel workbench-panel" aria-label="Multi-agent legal & compliance workbench">
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">Front Agent: <code>counsel_front_desk</code></h2>
+          <p class="panel-meta">Delegates to <code>ip_clause_specialist</code>, <code>ai_disclosure_drafter</code>, <code>dual_submission_checker</code>, and consented peer <code>opengrant_mesh</code>.</p>
+        </div>
+        <button type="button" class="btn btn-small btn-ghost" id="clearChatBtn">Clear</button>
+      </div>
+
+      <div class="sample-queries" id="sampleQueries" aria-label="Sample counsel queries"></div>
+
+      <div class="transcript" id="transcript" role="log" aria-live="polite"></div>
+
+      <form class="composer" id="queryForm">
+        <label class="sr-only" for="queryInput">Ask OpenGrant Counsel</label>
+        <input
+          type="text"
+          id="queryInput"
+          placeholder="Audit IP clauses for OG-001, draft AI disclosure for OG-005, or check dual-submission conflicts..."
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="btn btn-primary" id="sendBtn">Run Counsel</button>
+      </form>
+    </section>
+
+    <!-- Right Column: Live Trace, Manifest & Spec, Cross-Site Peer Lab -->
+    <aside class="panel inspector-panel" aria-label="Runtime telemetry and peer governance">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab active" role="tab" aria-selected="true" data-tab="trace">Live Agent Trace</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="spec">Manifest &amp; Spec</button>
+        <button type="button" class="tab" role="tab" aria-selected="false" data-tab="peers">Mesh Peer Link</button>
+      </div>
+
+      <!-- Tab 1: Live Agent Trace -->
+      <div class="tab-pane active" id="tab-trace" role="tabpanel">
+        <div class="budget-bar">
+          <span>Steps: <strong id="statSteps">0/10</strong></span>
+          <span>Agents: <strong id="statAgents">0/12</strong></span>
+          <span>Peer Calls: <strong id="statPeers">0/4</strong></span>
+          <span>Elapsed: <strong id="statElapsed">0 ms</strong></span>
+        </div>
+        <div class="trace-list" id="traceList">
+          <p class="empty-note">Run any counsel query to inspect specialist delegation, grounded clause checks, and cross-origin peer boundaries.</p>
+        </div>
+      </div>
+
+      <!-- Tab 2: Manifest & Spec -->
+      <div class="tab-pane" id="tab-spec" role="tabpanel">
+        <div class="spec-toolbar">
+          <div class="spec-pills" id="specSelector">
+            <button type="button" class="spec-pill active" data-artifact="manifest">agent-manifest.json</button>
+            <button type="button" class="spec-pill" data-artifact="network">opengrant_counsel.network.json</button>
+            <button type="button" class="spec-pill" data-artifact="wellknown">.well-known/nsdeploy-agent.json</button>
+            <button type="button" class="spec-pill" data-artifact="links">links.json</button>
+          </div>
+          <button type="button" class="btn btn-small btn-ghost" id="copyArtifactBtn">Copy JSON</button>
+        </div>
+        <div class="validation-strip" id="validationStrip">Validating artifacts...</div>
+        <pre class="code-viewer" id="artifactViewer">Loading...</pre>
+      </div>
+
+      <!-- Tab 3: Reciprocal Mesh Peer Link -->
+      <div class="tab-pane" id="tab-peers" role="tabpanel">
+        <div class="peer-box">
+          <h3>Reciprocal Cross-Site Composition</h3>
+          <p class="peer-copy">
+            <strong>OpenGrant Counsel</strong> is publicly imported by <code>OpenGrant Mesh</code> over HTTPS+CORS, and also imports <code>https://morimori08.github.io/opengrant-mesh/opengrant_mesh</code> back behind explicit visitor consent.
+          </p>
+          <div class="peer-actions">
+            <button type="button" class="btn btn-primary" id="testMeshPeerBtn">
+              1. Invoke Live OpenGrant Mesh Peer (Consent Gate)
+            </button>
+            <button type="button" class="btn btn-outline-danger" id="testBlockedBtn">
+              2. Test Blocklisted Origin (deny_origins)
+            </button>
+            <button type="button" class="btn btn-outline-danger" id="testClosedBtn">
+              3. Test Unlisted Origin (closed policy)
+            </button>
+          </div>
+          <div class="peer-result-box" id="peerResultBox">Select a test above to verify bidirectional peer composition or fail-closed origin blocking.</div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Grounded Clause Matrix -->
+  <section class="directory-section" aria-label="Grounded IP and compliance clause matrix">
+    <div class="directory-header">
+      <div>
+        <h2>Grounded IP, Licensing &amp; AI-Disclosure Clause Matrix</h2>
+        <p class="panel-meta">12 competition clause profiles served statically from <code>./data/clauses-kb.json</code>. Zero backend server required.</p>
+      </div>
+    </div>
+    <div class="table-wrap">
+      <table class="catalog-table">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Opportunity</th>
+            <th>IP Regime</th>
+            <th>Recommended License</th>
+            <th>AI Policy</th>
+            <th>Dual Entry</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody id="clauseTableBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>OpenGrant Counsel · MIT License · Built by Yoshitaka Morita (VocadiabloLab) · Interconnected with <a href="https://morimori08.github.io/opengrant-mesh/" target="_blank" rel="noopener">OpenGrant Mesh</a></span>
+      <span class="footer-links">
+        <a href="./agent-manifest.json" target="_blank" rel="noopener">Manifest</a>
+        <a href="./opengrant_counsel.network.json" target="_blank" rel="noopener">Network JSON</a>
+        <a href="./.well-known/nsdeploy-agent.json" target="_blank" rel="noopener">.well-known</a>
+        <a href="./links.json" target="_blank" rel="noopener">links.json</a>
+      </span>
+    </div>
+  </footer>
+
+  <!-- BYOK Modal -->
+  <dialog class="modal" id="byokModal" aria-labelledby="byokModalTitle">
+    <form method="dialog" class="modal-card" id="byokForm">
+      <div class="modal-head">
+        <h2 id="byokModalTitle">Pluggable Inference &amp; BYOK Router</h2>
+        <button type="button" class="btn btn-small btn-ghost" id="closeByokBtn">Close</button>
+      </div>
+      <p class="modal-note">
+        Your API key stays strictly in origin-scoped <code>localStorage</code> and is never shared with peer websites, manifests, or traces.
+      </p>
+      <label class="field-block">
+        <span>Execution Mode</span>
+        <select id="llmModeSelect">
+          <option value="sandbox">Deterministic Local Sandbox (Instant, Zero API Key)</option>
+          <option value="byok">Live BYOK Router (Mozilla Otari / OpenAI-Compatible)</option>
+        </select>
+      </label>
+      <div id="byokFields" class="byok-fields">
+        <label class="field-block">
+          <span>Router Preset</span>
+          <select id="routerPresetSelect">
+            <option value="otari">Mozilla Otari (https://api.otari.ai/api/v1)</option>
+            <option value="openai">OpenAI (https://api.openai.com/v1)</option>
+            <option value="openrouter">OpenRouter (https://openrouter.ai/api/v1)</option>
+            <option value="custom">Custom OpenAI-Compatible Endpoint</option>
+          </select>
+        </label>
+        <label class="field-block">
+          <span>Router Base URL</span>
+          <input type="url" id="llmBaseUrl" value="https://api.otari.ai/api/v1" />
+        </label>
+        <label class="field-block">
+          <span>Model ID</span>
+          <input type="text" id="llmModel" value="meta-llama/llama-3.3-70b-instruct" />
+        </label>
+        <label class="field-block">
+          <span>Visitor API Key (BYOK)</span>
+          <input type="password" id="llmApiKey" placeholder="Enter your Otari or OpenAI-compatible API key" autocomplete="off" />
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-danger" id="clearKeyBtn">Delete Stored Key</button>
+        <div class="modal-footer-right">
+          <button type="button" class="btn btn-ghost" id="cancelByokBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="saveByokBtn">Save Configuration</button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Consent Modal -->
+  <dialog class="modal" id="consentModal" aria-labelledby="consentModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="consentModalTitle">Visitor Approval Required: Load Peer Agent</h2>
+      </div>
+      <p class="modal-note">
+        OpenGrant Counsel requests your approval before fetching a peer site's public manifest and running its front agent locally in your browser.
+      </p>
+      <dl class="consent-grid">
+        <dt>Destination Origin</dt>
+        <dd id="consentOrigin">—</dd>
+        <dt>Requested Network</dt>
+        <dd id="consentNetwork">—</dd>
+        <dt>Manifest URL</dt>
+        <dd id="consentManifest">—</dd>
+        <dt>Stated Purpose</dt>
+        <dd id="consentPurpose">—</dd>
+        <dt>Request Preview (≤140 chars)</dt>
+        <dd id="consentPreview">—</dd>
+        <dt>Trust Guarantees</dt>
+        <dd id="consentPrivacy">—</dd>
+      </dl>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline-danger" id="declinePeerBtn">Decline Contact</button>
+        <button type="button" class="btn btn-primary" id="approvePeerBtn">Approve &amp; Run Locally</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

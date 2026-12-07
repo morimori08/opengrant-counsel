@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "networks": {
+    "opengrant_counsel": {
+      "opengrant_mesh": "https://morimori08.github.io/opengrant-mesh/opengrant_mesh"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "manifest": "../agent-manifest.json",
+  "exports": [
+    {
+      "network": "opengrant_counsel",
+      "front_man": "counsel_front_desk",
+      "aliases": [
+        "opengrant_counsel",
+        "counsel_front_desk",
+        "legal_reviewer"
+      ],
+      "url": "opengrant_counsel"
+    }
+  ],
+  "imports": [
+    {
+      "alias": "opengrant_mesh",
+      "default_url": "https://morimori08.github.io/opengrant-mesh/opengrant_mesh"
+    }
+  ],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

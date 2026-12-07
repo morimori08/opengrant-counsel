@@ -1,0 +1,272 @@
+{
+  "metadata": {
+    "name": "opengrant_counsel",
+    "version": "0.3.0",
+    "spec_profile": "worldwide-agentic-web/mvp-0.3",
+    "license": "MIT",
+    "description": "Portable Neuro SAN-compatible multi-agent network for grant IP ownership & OSI licensing audits, policy-compliant AI disclosure drafting, dual-submission conflict checks, and reciprocal peer composition with OpenGrant Mesh.",
+    "sample_queries": [
+      "Audit IP ownership and open-source licensing clauses for OG-001 and OG-002.",
+      "Draft compliant AI disclosure statements for OG-001 (human_voice_required) and OG-005 (allowed_with_disclosure).",
+      "Check whether I can simultaneously submit the same prototype to OG-001, OG-002, and OG-003.",
+      "Consult the OpenGrant Mesh peer website to discover AI-compatible grants over $10,000.",
+      "Inspect peer policy for https://rogue-harvester.example/exfiltrate and verify fail-closed blocking."
+    ]
+  },
+  "llm_config": {
+    "model_name": "meta-llama/llama-3.3-70b-instruct",
+    "temperature": 0.1,
+    "max_tokens": 1400
+  },
+  "max_steps": 10,
+  "execution_limits": {
+    "max_depth": 4,
+    "max_agent_invocations": 12,
+    "max_remote_calls": 4,
+    "max_elapsed_ms": 25000
+  },
+  "link_labels": {
+    "https://morimori08.github.io/opengrant-mesh/opengrant_mesh": "OpenGrant Mesh (Discovery & Expected-Value Peer)"
+  },
+  "commondefs": {
+    "replacement_strings": {
+      "site_name": "OpenGrant Counsel",
+      "grounding_rules": "Every IP clause analysis, OSI license obligation, AI disclosure statement, and dual-submission conflict verdict MUST come directly from local grounded tools (`audit_ip_clause`, `draft_ai_disclosure`, `check_dual_submission`, `inspect_peer_policy`) over `data/clauses-kb.json` or verified peer responses. Never invent organizer terms, waiver clauses, or grant IDs.",
+      "privacy_rules": "Private context (`sly_data`) is deny-by-default across all peer boundaries. Never request, store, or forward visitor API keys, router tokens, or personal contact details.",
+      "disclaimer": "Informational compliance note grounded in public competition metadata (not formal legal representation); verify final binding rules on each organizer's official portal."
+    }
+  },
+  "tools": [
+    {
+      "name": "counsel_front_desk",
+      "role": "front_man",
+      "function": {
+        "description": "Public front agent for OpenGrant Counsel. Coordinates IP/licensing clause specialists, AI disclosure drafters, dual-submission conflict checkers, and consented peer queries to OpenGrant Mesh.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "request": {
+              "type": "string",
+              "description": "Natural-language request regarding IP clauses, open-source licenses, AI disclosure text, or dual-submission rules (no PII)."
+            }
+          },
+          "required": [
+            "request"
+          ]
+        }
+      },
+      "instructions": "You are the front agent for {site_name}, serving both direct visitors and cross-origin peer callers such as OpenGrant Mesh. Delegate IP/license questions to `ip_clause_specialist`, AI disclosure drafting to `ai_disclosure_drafter`, simultaneous-entry checks to `dual_submission_checker`, and grant catalog/EV discovery requests to `https://morimori08.github.io/opengrant-mesh/opengrant_mesh` behind visitor consent. {grounding_rules} {privacy_rules} Always include: {disclaimer}",
+      "allow": {
+        "to_downstream": {
+          "sly_data": []
+        },
+        "from_downstream": {
+          "sly_data": []
+        }
+      },
+      "tools": [
+        "ip_clause_specialist",
+        "ai_disclosure_drafter",
+        "dual_submission_checker",
+        "https://morimori08.github.io/opengrant-mesh/opengrant_mesh"
+      ]
+    },
+    {
+      "name": "ip_clause_specialist",
+      "role": "sub_agent",
+      "function": {
+        "description": "Analyzes IP retention regimes, promotional license grants, patent clauses, and OSI open-source dependency compatibility for grants.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "grant_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "description": "Grant IDs such as OG-001, OG-002."
+            },
+            "preferred_license": {
+              "type": "string",
+              "description": "Creator's preferred code/content license (e.g., MIT, Apache-2.0, GPL-3.0, All-Rights-Reserved)."
+            }
+          }
+        }
+      },
+      "instructions": "You are the IP & Open-Source Clause Specialist for {site_name}. Call `audit_ip_clause` and present exact ownership rights, showcase license scope, and OSI dependency rules. {grounding_rules} {disclaimer}",
+      "allow": {
+        "to_downstream": {
+          "sly_data": []
+        },
+        "from_downstream": {
+          "sly_data": []
+        }
+      },
+      "tools": [
+        "audit_ip_clause"
+      ]
+    },
+    {
+      "name": "ai_disclosure_drafter",
+      "role": "sub_agent",
+      "function": {
+        "description": "Generates policy-accurate AI tool disclosure statements and flags disqualifying usages (such as AI voiceovers or zero-AI rules).",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "grant_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "tools_used": {
+              "type": "string",
+              "description": "Summary of AI tools and stages used (e.g., coding assistant, copyediting, browser BYOK router)."
+            }
+          }
+        }
+      },
+      "instructions": "You are the AI Disclosure Drafter for {site_name}. Call `draft_ai_disclosure` to verify policy compatibility and produce ready-to-paste English and Japanese disclosure statements. {grounding_rules}",
+      "allow": {
+        "to_downstream": {
+          "sly_data": []
+        },
+        "from_downstream": {
+          "sly_data": []
+        }
+      },
+      "tools": [
+        "draft_ai_disclosure"
+      ]
+    },
+    {
+      "name": "dual_submission_checker",
+      "role": "sub_agent",
+      "function": {
+        "description": "Audits multi-contest submission portfolios for simultaneous-entry bans, novelty/unpublished rules, and peer origin governance.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "grant_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "target_url": {
+              "type": "string",
+              "description": "Optional peer agent URL to inspect against peer_policy."
+            }
+          }
+        }
+      },
+      "instructions": "You are the Dual-Submission & Governance Checker for {site_name}. Use `check_dual_submission` to detect exclusivity collisions across grant portfolios and `inspect_peer_policy` to verify cross-origin trust boundaries. {grounding_rules} {privacy_rules}",
+      "allow": {
+        "to_downstream": {
+          "sly_data": []
+        },
+        "from_downstream": {
+          "sly_data": []
+        }
+      },
+      "tools": [
+        "check_dual_submission",
+        "inspect_peer_policy"
+      ]
+    },
+    {
+      "name": "audit_ip_clause",
+      "kind": "site_action",
+      "effect": "read",
+      "function": {
+        "description": "Audit IP ownership model, organizer showcase license, and OSI license compatibility for one or more grant IDs.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "grant_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "preferred_license": {
+              "type": "string",
+              "default": "MIT"
+            }
+          },
+          "required": [
+            "grant_ids"
+          ]
+        }
+      }
+    },
+    {
+      "name": "draft_ai_disclosure",
+      "kind": "site_action",
+      "effect": "read",
+      "function": {
+        "description": "Produce policy-verified English and Japanese AI disclosure statements and mandatory guardrails for specified grants.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "grant_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "tools_used": {
+              "type": "string",
+              "default": "Claude / LLM coding & structural review; human-authored final work and human-voiced demo"
+            }
+          },
+          "required": [
+            "grant_ids"
+          ]
+        }
+      }
+    },
+    {
+      "name": "check_dual_submission",
+      "kind": "site_action",
+      "effect": "read",
+      "function": {
+        "description": "Evaluate simultaneous submission compatibility, exclusivity conflicts, and safe partitioning strategies across multiple grants.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "grant_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "grant_ids"
+          ]
+        }
+      }
+    },
+    {
+      "name": "inspect_peer_policy",
+      "kind": "site_action",
+      "effect": "read",
+      "function": {
+        "description": "Evaluate a candidate peer agent URL against OpenGrant Counsel's manifest peer_policy, allowed_peers, and deny_origins.",
+        "parameters": {
+          "type": "object",
+          "properties": {
+            "target_url": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "target_url"
+          ]
+        }
+      }
+    }
+  ]
+}

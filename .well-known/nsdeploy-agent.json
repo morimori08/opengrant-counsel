@@ -1,0 +1,9 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "spec_profile": "worldwide-agentic-web/mvp-0.3",
+  "manifest": "../agent-manifest.json",
+  "network": "opengrant_counsel",
+  "front_man": "counsel_front_desk",
+  "available": false,
+  "reason": "Static open-web peer & standalone bundle; discover full multi-agent network and browser site actions via ../agent-manifest.json."
+}
